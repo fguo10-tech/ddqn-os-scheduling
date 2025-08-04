@@ -1,0 +1,21 @@
+# Full draft environment (CPU, laptop scale): core + notebooks + dev tools.
+# Equivalent to:  pip install -e ".[all]"
+# Historical direct-dependency pins are listed in requirements-lock.txt; they have not
+# yet been tested together in this environment.
+
+# --- core: scheduler simulator, baselines, Double DQN, result tables ---
+numpy==2.1.3
+pyyaml==6.0.2
+matplotlib==3.9.2
+gymnasium==1.0.0
+torch==2.5.1
+
+# --- notebooks ---
+nbformat==5.10.4
+nbclient==0.10.0
+ipykernel==6.29.5
+
+# --- development ---
+pytest==8.3.3
+ruff==0.8.0
+black==24.10.0

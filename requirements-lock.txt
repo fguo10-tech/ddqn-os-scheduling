@@ -1,0 +1,14 @@
+# Direct dependency versions available from PyPI by 2024-11-28.
+#     pip install -r requirements-lock.txt && pip install -e . --no-deps
+
+numpy==2.1.3
+pyyaml==6.0.2
+matplotlib==3.9.2
+gymnasium==1.0.0
+torch==2.5.1
+nbformat==5.10.4
+nbclient==0.10.0
+ipykernel==6.29.5
+pytest==8.3.3
+ruff==0.8.0
+black==24.10.0
