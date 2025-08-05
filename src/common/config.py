@@ -1,4 +1,4 @@
-"""YAML cofniguration loading with strict validation.
+"""YAML configuration loading with strict validation.
 
 Every hyperparameter in this repository lives in a YAML file under ``configs/``.
 Code never carries a default value for one, so :func:`from_dict` rejects both

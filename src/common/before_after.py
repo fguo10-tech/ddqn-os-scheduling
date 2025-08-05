@@ -1,4 +1,4 @@
-"""Before / After copmarison tables (one rule set for every table).
+"""Before / After comparison tables (one rule set for every table).
 
 A Before / After table answers "what was it like before using this method, and
 what is it like after?". It is *not* the reference table of paper-reported and
