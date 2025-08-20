@@ -449,6 +449,10 @@ class SchedulerSim:
         else:
             raise ValueError(f"unknown decision kind {decision.kind!r}")
 
+        # Admit anything due exactly now that the dispatch branch created after its last
+        # event pass (e.g. an I/O wait of 0 ms): it must be visible at the next decision.
+        self._admit_until(self.now)
+        # Idle until some task is READY (or nothing is left).
         while not self._ready and (self._blocked or self._future_pos < len(self._future)):
             next_event = min(
                 self._next_arrival_time(), self._blocked[0][0] if self._blocked else math.inf
