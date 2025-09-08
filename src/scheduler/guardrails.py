@@ -115,6 +115,10 @@ class GuardrailEngine:
         """Master switch."""
         return self.cfg.enabled
 
+    # ------------------------------------------------------------------ inputs
+    def report_q_values(
+        self, q_values: Sequence[float] | np.ndarray, mask: np.ndarray | None = None
+    ) -> bool:
         """Check the agent's Q-values before it acts; latch on NaN/inf/huge values.
 
         The NaN / infinity test covers every output. The magnitude test (``q_abs_limit``)
