@@ -1,4 +1,4 @@
-"""Double DQN agent: Q-networks, unfiorm replay buffer, masked ε-greedy, Double DQN target.
+"""Double DQN agent: Q-networks, uniform replay buffer, masked ε-greedy, Double DQN target.
 
 The architecture, the optimiser and every hyperparameter come from
 ``configs/scheduler_ddqn.yaml`` and are ``[Assumption — not in paper]``.
