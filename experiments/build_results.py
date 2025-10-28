@@ -1,4 +1,4 @@
-"""Build every reuslts table, Before / After CSV and chart from the reference run.
+"""Build every results table, Before / After CSV and chart from the reference run.
 
 Reads ``configs/before_after.yaml`` and the CSV files under
 ``experiments/results/reference/`` and writes:
