@@ -39,7 +39,7 @@ def parse_memory_mb(quantity: str | int | float) -> float:
 
     Adapter sketch — not a production integration.
     """
-    if isinstance(quantity, (int, float)):
+    if isinstance(quantity, int | float):
         return float(quantity) / (1024 * 1024)
     match = re.fullmatch(r"\s*([0-9]*\.?[0-9]+)\s*([A-Za-z]*)\s*", str(quantity))
     if not match or match.group(2) not in _MEMORY_UNITS:

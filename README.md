@@ -48,22 +48,22 @@ discusses the method and its results in depth; and the
 Deciding which task runs next on a CPU, and for how long, is a decision whose best answer
 depends on the load: a rule that serves short tasks well at light load can let the queue grow
 without bound at heavy load. A learned policy can adapt to the state of the queue, but it must
-stay safe when it misbehaves. The method follows the Double DQN scheduler described by Sun et
-al. (2025): Double DQN, a deep reinforcement-learning method that reduces the over-estimation of
-action values by letting one network choose an action and a second network evaluate it (van
-Hasselt et al., 2016), applied to operating-system task scheduling. The question studied here is
-how such a learned scheduler behaves across different loads, and what it needs around it before
-anyone could trust it with a real queue. The companion project `federated-privacy-adult` is a
-separate repository with its own data, code and results; the two share the same research
-direction and the same reporting conventions.
+stay safe when it misbehaves. This repository is follow-up research building on the Double DQN
+scheduler described by Sun et al. (2025). It studies how that scheduler behaves across different
+loads and what guardrails it needs before anyone could trust it with a real queue. The scheduler
+uses Double DQN, a deep reinforcement-learning method that reduces the over-estimation of action
+values by letting one network choose an action and a second network evaluate it (van Hasselt et
+al., 2016), applied to operating-system task scheduling. The companion project
+`federated-privacy-adult` is a separate repository with its own data, code and results; the two
+share the same research direction and the same reporting conventions.
 
 This repository adds four things:
 
 - **Reproducibility.** Every setting is written down in YAML, commented and tagged with its
   provenance (`[Assumption — not in paper]` for a setting chosen here); every result has a raw
-  CSV, the exact config used and a metadata file behind it; every `[Reproduced]` value is a mean
-  and sample standard deviation over five seeds; and the tables in the documentation are generated from the result files
-  rather than typed.
+  CSV and the exact config used; local runs also write metadata, which is intentionally not
+  committed; every `[Reproduced]` value is a mean and sample standard deviation over five seeds;
+  and the tables in the documentation are generated from the result files rather than typed.
 - **Guardrails.** The agent's decisions pass through three override rules (starvation
   prevention, a service-level-objective fallback to Round Robin and a Q-value divergence latch),
   each of which is unit-tested to fire, override and release as specified. Whether they help on
@@ -377,8 +377,8 @@ checks.
 
 **`docs/`** holds the [project report](docs/report/PROJECT_REPORT.md), the record of the source
 paper and the values it reports in [SOURCE_PAPER_FACTS.md](docs/report/SOURCE_PAPER_FACTS.md),
-the bibliography `docs/report/references.bib`, the topic guide under `docs/investigations/`, the four
-architecture diagrams under [docs/architecture/](docs/architecture/README.md), a
+the topic guide under `docs/investigations/`, the four architecture diagrams under
+[docs/architecture/](docs/architecture/README.md), a
 [poster](docs/poster/POSTER.md), a [slide deck](docs/slides/PRESENTATION.md), and the
 [replication registry](docs/REPLICATIONS.md).
 
@@ -1137,11 +1137,12 @@ versions used. Expected run times are in the reference-run table in the
 [Quickstart](#quickstart).
 
 **The reference run.** `experiments/results/reference/` holds the run behind every `[Reproduced]`
-number: raw CSV files, summaries, configs, metadata, figures, the ablations, the Before / After
-CSV and chart, and the generated Markdown blocks. Only `make reference` (which calls
-`python -m experiments.run_reference`, and then `make results`) writes there; contributors do
-not commit to it. `make results` rebuilds the tables and charts from it and syncs them into the
-documents, and `make docs-check` fails CI if any document is out of date.
+number: raw CSV files, summaries, configs, figures, the ablations, the Before / After CSV and
+chart, and the generated Markdown blocks. Run metadata is intentionally git-ignored. Only
+`make reference` (which calls `python -m experiments.run_reference`, and then `make results`)
+writes there; contributors do not commit to it. `make results` rebuilds the tables and charts
+from it and syncs them into the documents, and `make docs-check` fails CI if any document is
+out of date.
 
 **The LLM-style workload study.** Its reference run is in
 `experiments/results/reference/scheduler_llm/` (seeds 0–4). Re-create it alone with
@@ -1235,10 +1236,10 @@ compute. A maintainer accepts it in the issue, and the pull request links to it.
 **Pull-request checklist.** One logical change per pull request, on a topic branch from `main`.
 Before pushing: `make format`, `make lint`, `make test`, `make smoke`. Every new setting lives in
 YAML with a comment and a provenance tag; every number carries one source label; reproduced
-numbers use at least five seeds and have a raw CSV, `config_used.yaml` and `metadata.json` behind
-them; nothing is tuned on seeds 0–4; no secrets are committed; regressions are reported as they
-are; nothing between generated markers is edited by hand. The template in
-`.github/PULL_REQUEST_TEMPLATE.md` lists every item.
+numbers use at least five seeds and have a raw CSV and `config_used.yaml` behind them; run
+metadata is generated locally but not committed; nothing is tuned on seeds 0–4; no secrets are
+committed; regressions are reported as they are; nothing between generated markers is edited by
+hand. The template in `.github/PULL_REQUEST_TEMPLATE.md` lists every item.
 
 **Benchmark submissions.** Use the "Benchmark submission" issue form. Run your method on the
 standard protocol (at least five seeds, all three load profiles, the workloads of

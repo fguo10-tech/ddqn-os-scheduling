@@ -27,8 +27,8 @@ The reference runs behind every `[Reproduced]` value:
 <!-- BEGIN GENERATED: reference_run_info -->
 | Reference run | Created (UTC) | Seeds | Environment | Wall-clock time |
 |---|---|---|---|---|
-| scheduler | TBD | TBD | TBD | TBD |
-| scheduler_llm | TBD | TBD | TBD | TBD |
+| scheduler | not reported | not reported | not reported | not reported |
+| scheduler_llm | not reported | not reported | not reported | not reported |
 <!-- END GENERATED: reference_run_info -->
 
 ## Contents
@@ -94,14 +94,15 @@ percentage is computed and the cell says why.
 | Ablations, one folder per variant | [reference/scheduler/ablations/](reference/scheduler/ablations/) |
 | Figures of the reference run (PNG with the CSV behind each) | [reference/scheduler/figures/](reference/scheduler/figures/) |
 | Before / After CSV and the grouped bar chart | [reference/before_after/](reference/before_after/) (`scheduling.csv`, `scheduling.png`) |
-| LLM-style workload study: reference run (`raw_episodes.csv`, `summary.csv`, `training_log.csv`, the per-class files `class_episodes.csv` and `class_summary.csv`, `config_used.yaml`, `metadata.json`, `figures/`) | [reference/scheduler_llm/](reference/scheduler_llm/) |
+| LLM-style workload study: reference run (`raw_episodes.csv`, `summary.csv`, `training_log.csv`, the per-class files `class_episodes.csv` and `class_summary.csv`, `config_used.yaml`, `figures/`) | [reference/scheduler_llm/](reference/scheduler_llm/) |
 | LLM-style workload study: Before / After CSV and charts | [reference/before_after/](reference/before_after/) (`scheduling_llm.csv`, `scheduling_llm.png`, `scheduling_llm_by_class.csv`, `scheduling_llm_by_class.png`) |
 | LLM-style workload study: the post hoc variant of Section 4.8 (the same files as its reference run, without figures) | [reference/scheduler_llm/ablations/starvation_bounded_slice/](reference/scheduler_llm/ablations/starvation_bounded_slice/); the variant against the reference run as a CSV: `scheduling_llm_ablation.csv` in [reference/before_after/](reference/before_after/) |
 | The Markdown tables included below | [reference/generated/](reference/generated/) |
 | Header-only copies of every result CSV | [templates/](templates/) |
 
-Each run folder holds `config_used.yaml` (the fully merged configuration) and `metadata.json`
-(seeds, package versions, wall-clock time). The tables are rebuilt from those CSV files with
+Each run writes `config_used.yaml` (the fully merged configuration) and `metadata.json` (seeds,
+package versions, wall-clock time). Metadata files are git-ignored; the committed reference
+folders contain the configs and result files. The tables are rebuilt from those CSV files with
 `make results`; your own runs go to `experiments/results/runs/`, which is git-ignored.
 
 The per-class files of the LLM-style workload study are aggregated in the same way as every
@@ -645,7 +646,7 @@ the agent on seeds 0–4 and is evaluated on the same paired workloads as the re
 baselines are not affected.
 
 <!-- BEGIN GENERATED: ablations -->
-Source label: [Reproduced]. Each variant retrains the agent on the same seeds with one setting changed and evaluates **Double DQN (guardrails on)** on the same paired workloads as the reference run; mean ± sample standard deviation across seeds. In the last column a positive value means the variant has a lower pooled turnaround than the default, a negative value a higher one. A variant that was not run shows TBD. The baselines are not affected by any of these settings.
+Source label: [Reproduced]. Each variant retrains the agent on the same seeds with one setting changed and evaluates **Double DQN (guardrails on)** on the same paired workloads as the reference run; mean ± sample standard deviation across seeds. In the last column a positive value means the variant has a lower pooled turnaround than the default, a negative value a higher one. A variant that was not run shows not reported. The baselines are not affected by any of these settings.
 
 | Variant | What changed | Turnaround, pooled (ms) | Turnaround, heavy load (ms) | Response time, pooled (ms) | SLO violation rate, pooled (fraction) | Starvation count, pooled (tasks/episode) | Guardrail overrides, pooled (decisions/episode) | Pooled turnaround versus default |
 |---|---|---|---|---|---|---|---|---|

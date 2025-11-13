@@ -15,7 +15,7 @@ International Conference on Advanced Algorithms and Control Engineering (ICAACE)
 | Authors (in order) | Xiaoxuan Sun, Yifei Duan, Yingnan Deng, Fan Guo, Guohui Cai, Yuting Peng |
 | Title | Dynamic Operating System Scheduling Using Double DQN: A Reinforcement Learning Approach to Task Optimization |
 | Venue | 2025 8th International Conference on Advanced Algorithms and Control Engineering (ICAACE), pp. 1492–1497, IEEE |
-| BibTeX key | `sun2025ddqn` in [references.bib](references.bib) |
+| Repository citation | [README acknowledgements](../../README.md#acknowledgements) |
 
 ## Method
 

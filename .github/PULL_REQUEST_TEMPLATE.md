@@ -18,7 +18,8 @@ Closes #
 - [ ] Every number carries one source label: `[Paper-reported]`, `[Reproduced]` or `[Target / TBD]`.
 - [ ] No `[Paper-reported]` value appears in a `[Reproduced]` cell.
 - [ ] `[Reproduced]` numbers use at least 5 seeds, reported as mean ± sample std across seeds.
-- [ ] Each `[Reproduced]` number has a raw CSV, `config_used.yaml` and `metadata.json` behind it.
+- [ ] Each `[Reproduced]` number has a raw CSV and `config_used.yaml` behind it; run metadata is
+      generated locally but not committed.
 - [ ] Nothing was tuned on seeds 0–4 or on test data.
 - [ ] No real medical, financial or personal data, and no secrets, are committed.
 - [ ] Regressions are reported as they are; the simulator, baselines, workloads and metrics were not changed to favour a method.

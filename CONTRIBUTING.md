@@ -126,8 +126,8 @@ against this list.
 3. A `[Reproduced]` number comes from at least 5 seeds.
 4. `mean ± std` means: average within a seed, then the mean and the sample standard deviation
    (ddof = 1) across seeds, computed with `src.common.metrics.summarise_by_seed`.
-5. Every `[Reproduced]` number has a raw CSV, a `config_used.yaml` and a `metadata.json` behind
-   it (written by `src.common.io.save_run_metadata`).
+5. Every `[Reproduced]` number has a raw CSV and a `config_used.yaml` behind it. Runs also write
+   `metadata.json` via `src.common.io.save_run_metadata`, but metadata files are git-ignored.
 6. Nothing is tuned on the reporting seeds 0–4 or on test data. Use seeds 100 and above for
    development and tuning.
 7. No real medical, financial or personal data is committed. Workloads are synthetic; a public

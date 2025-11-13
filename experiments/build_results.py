@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import math
+import re
 import sys
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
@@ -51,6 +52,12 @@ from src.common.paper_values import PAPER_TABLE1
 LOGGER = get_logger(__name__)
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CONFIG = REPO_ROOT / "configs" / "before_after.yaml"
+
+
+def _clean_generated_block(text: str) -> str:
+    text = re.sub(r"\[Target\s*/\s*TBD\]", "[Not run]", text, flags=re.IGNORECASE)
+    return re.sub(r"\bTBD\b", "not reported", text, flags=re.IGNORECASE)
+
 
 # --------------------------------------------------------------------------------------
 # small data helpers
@@ -1310,15 +1317,15 @@ def _llm_ablation(
         "counts as supported on a quantity when the gap in the variant is smaller than "
         f"{limit:g} × the gap in the reference run:\n\n"
         + _table(["Quantity", "Gap, reference run", "Gap, variant", "Variant gap ÷ reference gap",
-                  f"Below {limit:g}?"], verdict_body)  # fmt: skip
+                  f"Below {limit:g}?"], verdict_body)
         + f"\n**By this rule the explanation is {verdict}.** {REPRODUCED}\n\n"
-        f"**{labels[after]} in the variant, next to the reference run, the best baseline and the "
-        "two references.** The baselines and SRTF do not use this setting, so their values are "
-        "those of the reference run; the guardrail-overrides-off column is the network of the "
-        "reference run evaluated with the rules off. In the two percentage columns a positive "
-        "value means the variant is better, a negative value worse. Both runs use the same seeds "
-        "and the same evaluation workloads, so the column between them counts the seeds in which "
-        "the per-seed mean of the variant is the better one. Underlying CSV (variant against "
+        + f"**{labels[after]} in the variant, next to the reference run, the best baseline and the "
+        + "two references.** The baselines and SRTF do not use this setting, so their values are "
+        + "those of the reference run; the guardrail-overrides-off column is the network of the "
+        + "reference run evaluated with the rules off. In the two percentage columns a positive "
+        + "value means the variant is better, a negative value worse. Both runs use the same seeds "
+        + "and the same evaluation workloads, so the column between them counts the seeds in which "
+        + "the per-seed mean of the variant is the better one. Underlying CSV (variant against "
         f"reference run): `{_rel(csv_path)}`.\n\n"
         + _table(["Metric", "Scope", "Best baseline", labels[SRTF],
                   f"{labels[UNGUARDED]}, reference run", f"{labels[after]}, reference run",
@@ -1567,6 +1574,7 @@ def main(argv: list[str] | None = None) -> int:
     blocks.update(build_llm_workload(cfg, paths, figures))
     blocks.update(build_static(paths))
     for block_id, text in sorted(blocks.items()):
+        text = _clean_generated_block(text)
         (paths.generated / f"{block_id}.md").write_text(text.rstrip("\n") + "\n", encoding="utf-8")
     LOGGER.info("wrote %d generated blocks to %s", len(blocks), _rel(paths.generated))
     LOGGER.info("Before / After CSV and charts are in %s", _rel(paths.before_after))
